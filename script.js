@@ -2,12 +2,51 @@ const menu=document.getElementById("menu");const nav=document.getElementById("na
 const checkForm=document.getElementById("fmi-check-form");
 const checkInput=document.getElementById("device-identifier");
 const checkStatus=document.getElementById("checker-status");
+function extractDeviceName(payload){
+  const candidates=[payload?.result,payload?.data,payload?.result?.data,payload?.result?.device,payload?.device,payload];
+  let brand="",model="";
+  for(const item of candidates){
+    if(!item)continue;
+    const obj=Array.isArray(item)?item[0]:item;
+    if(typeof obj==="string")continue;
+    if(typeof obj==="object"){
+      brand=brand||obj.brand||obj.brandName||obj.brand_name||"";
+      model=model||obj.model||obj.modelName||obj.model_name||obj.deviceModel||obj.device_model||"";
+      if(obj.device&&typeof obj.device==="string")model=model||obj.device;
+    }
+  }
+  const combined=[brand,model].filter(Boolean).join(" ");
+  return combined||"لم يتمكن المزوّد من تحديد الطراز";
+}
 if(checkForm&&checkInput&&checkStatus){
-  checkForm.addEventListener("submit",event=>{
+  checkForm.addEventListener("submit",async event=>{
     event.preventDefault();
-    const value=checkInput.value.trim();
-    if(!value){checkStatus.textContent="يرجى إدخال IMEI أو الرقم التسلسلي أولاً.";checkInput.focus();return;}
-    checkStatus.textContent="واجهة الفحص جاهزة، لكن خدمة النتائج المباشرة لم تُربط بعد. لن نعرض حالة ON/OFF أو اسم جهاز بالتخمين.";
+    const value=checkInput.value.replace(/\\s+/g,"").trim();
+    if(!/^\\d{15}$/.test(value)){checkStatus.textContent="أدخل رقم IMEI صحيحاً مكوّناً من 15 رقماً.";checkInput.focus();return;}
+    const submit=checkForm.querySelector("button[type=submit]");
+    if(submit){submit.disabled=true;submit.textContent="جارٍ فحص الجهاز...";}
+    checkStatus.textContent="نتصل بمزوّد الفحص الآمن لمعرفة موديل الجهاز...";
+    try{
+      const response=await fetch("https://aauzloeoswxikkdrypip.supabase.co/functions/v1/public-imei-model-lookup",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({imei:value})
+      });
+      const data=await response.json();
+      if(!response.ok||!data.success)throw new Error(data.error||"تعذر إكمال الفحص.");
+      const deviceName=extractDeviceName(data);
+      setReportData({
+        identifier:value,identifierType:"IMEI",deviceName,
+        fmiLock:"غير متاح",icloudStatus:"غير متاح مؤقتاً",
+        message:"تم التعرف على موديل الجهاز من خدمة IMEI Check. حالة FMI ON/OFF غير مشمولة بهذا الفحص المجاني حالياً.",
+        provider:"IMEI Check"
+      });
+      document.getElementById("checker-result").hidden=false;
+      checkStatus.textContent="اكتمل فحص موديل الجهاز. حالة FMI تحتاج إلى مزوّد منفصل.";
+      document.getElementById("checker-result").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(error){
+      checkStatus.textContent=error.message||"تعذر الاتصال بمزوّد الفحص حالياً. حاول لاحقاً.";
+    }finally{
+      if(submit){submit.disabled=false;submit.innerHTML='افحص مجاناً <span aria-hidden="true">←</span>';}
+    }
   });
 }
 
