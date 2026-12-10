@@ -16,6 +16,27 @@
 <button class="menu" id="menu" aria-label="فتح القائمة">☰</button></header>
 <main>
 <section class="hero"><div class="hero-copy"><span class="eyebrow">APPLE & GSM SERVICES</span><h1>خدمات أجهزة Apple<br><em>بوضوح واحترافية</em></h1><p>منصة iCloud Iraq للتعريف بخدمات أجهزة Apple ومعلومات الفحص، ومساعدتك على معرفة الخدمة المناسبة قبل التواصل.</p><div class="actions"><a class="btn primary" href="#contact">تواصل واطلب الخدمة</a><a class="btn ghost" href="#services">استكشف الخدمات</a></div><small class="note">توفّر الخدمات ومدد الإنجاز والشروط تختلف حسب الجهاز والحالة.</small></div><div class="hero-art"><div class="orbit orbit-a"></div><div class="device"><div class="speaker"></div><div class="screen-logo"></div><div class="screen-caption">iCloud Iraq</div><div class="screen-line"></div><div class="screen-line short"></div></div><div class="float-chip">APPLE CARE<br><b>DEVICE SERVICES</b></div></div></section>
+
+<section class="checker-section" id="free-check">
+  <div class="checker-heading"><span class="eyebrow">FREE DEVICE CHECK</span><h2>فحص FMI مجاني</h2><p>أدخل رقم IMEI أو الرقم التسلسلي لمعرفة حالة FMI واسم الجهاز بعد ربط خدمة الفحص.</p></div>
+  <div class="checker-card">
+    <div class="checker-card-top"><div><span class="checker-kicker">ICLOUD IRAQ CHECK</span><h3>افحص جهازك الآن</h3></div><span class="free-pill">مجاني</span></div>
+    <form id="fmi-check-form" novalidate>
+      <label class="sr-only" for="device-identifier">IMEI أو الرقم التسلسلي</label>
+      <input id="device-identifier" name="identifier" type="text" inputmode="text" autocomplete="off" maxlength="32" placeholder="أدخل IMEI أو الرقم التسلسلي" aria-label="IMEI أو الرقم التسلسلي">
+      <p class="checker-hint">اكتب رقم IMEI أو Serial Number الخاص بالجهاز.</p>
+      <button class="btn primary checker-submit" type="submit">افحص مجاناً <span aria-hidden="true">←</span></button>
+      <p class="checker-status" id="checker-status" role="status" aria-live="polite">الفحص المباشر قيد الربط بمصدر بيانات موثوق. لن نعرض نتيجة غير مؤكدة.</p>
+    </form>
+    <div class="checker-result" id="checker-result" hidden>
+      <div class="result-top"><strong>نتيجة الفحص</strong><span class="result-state" id="fmi-state"></span></div>
+      <p>اسم الجهاز: <strong id="device-name">—</strong></p>
+      <p class="identifier-line"><span id="identifier-label">IMEI / Serial</span>: <strong id="identifier-value"></strong></p>
+      <button class="mask-toggle" id="mask-toggle" type="button" aria-pressed="true">إظهار الرقم الكامل</button>
+    </div>
+  </div>
+  <p class="checker-privacy">نحافظ على خصوصية بياناتك، ويمكن إخفاء جزء من IMEI أو الرقم التسلسلي عند عرض النتيجة.</p>
+</section>
 <section class="trust-strip"><div><b>خدمات Apple</b><span>معلومات واضحة قبل الطلب</span></div><div><b>للمحلات والأفراد</b><span>قنوات تواصل مباشرة</span></div><div><b>العراق والدول العربية</b><span>استفسر عن التوفر</span></div></section>
 <section class="section" id="services"><div class="section-head"><span class="eyebrow">OUR SERVICES</span><h2>الخدمات</h2><p>تعرّف على أنواع الخدمات المتاحة، ثم تواصل معنا لتأكيد إمكانية تنفيذ الخدمة لجهازك.</p></div><div class="cards">
 <article class="service-card"><div class="card-icon">⌕</div><h3>فحص FMI</h3><p>معلومات حول حالة Find My iPhone وخيارات الفحص المتاحة حسب بيانات الجهاز.</p><a href="service-fmi.html">تفاصيل الخدمة ←</a></article>
