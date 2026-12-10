@@ -29,10 +29,23 @@
       <p class="checker-status" id="checker-status" role="status" aria-live="polite">الفحص المباشر قيد الربط بمصدر بيانات موثوق. لن نعرض نتيجة غير مؤكدة.</p>
     </form>
     <div class="checker-result" id="checker-result" hidden>
-      <div class="result-top"><strong>نتيجة الفحص</strong><span class="result-state" id="fmi-state"></span></div>
-      <p>اسم الجهاز: <strong id="device-name">—</strong></p>
-      <p class="identifier-line"><span id="identifier-label">IMEI / Serial</span>: <strong id="identifier-value"></strong></p>
-      <button class="mask-toggle" id="mask-toggle" type="button" aria-pressed="true">إظهار الرقم الكامل</button>
+      <div class="report-card">
+        <span class="report-tag">فحص حالة iCloud</span>
+        <div class="report-device-art" aria-hidden="true"></div>
+        <h3 class="report-device-name" id="device-name">—</h3>
+        <div class="report-row"><span id="identifier-label">IMEI</span><strong id="identifier-value"></strong></div>
+        <div class="report-row"><span>iCloud Lock</span><strong class="status-pill" id="fmi-state">—</strong></div>
+        <div class="report-row"><span>iCloud Status</span><strong class="status-pill status-neutral" id="icloud-detail-state">—</strong></div>
+        <div class="report-message" id="icloud-detail-message">تظهر تفاصيل الحالة بعد استلام نتيجة موثوقة من مزود الفحص.</div>
+        <div class="report-meta"><span>مصدر الفحص</span><strong id="check-provider">iCloud Iraq</strong></div>
+        <div class="report-meta"><span>تاريخ الفحص</span><strong id="check-date">—</strong></div>
+      </div>
+      <div class="report-actions">
+        <button class="report-action" id="mask-toggle" type="button" aria-pressed="true">◉ إظهار IMEI / SN</button>
+        <button class="report-action" id="copy-report" type="button">▢ نسخ التقرير (نص)</button>
+        <button class="report-action report-download" id="download-report" type="button">⇩ تنزيل صورة التقرير</button>
+      </div>
+      <p class="report-footnote">تُخفى أرقام IMEI / Serial افتراضياً عند مشاركة التقرير.</p>
     </div>
   </div>
   <p class="checker-privacy">نحافظ على خصوصية بياناتك، ويمكن إخفاء جزء من IMEI أو الرقم التسلسلي عند عرض النتيجة.</p>
