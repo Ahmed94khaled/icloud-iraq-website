@@ -4,3 +4,27 @@
 .inner-hero{background:var(--navy);color:white;padding:65px max(9vw,25px)}.inner-hero h1{font-size:38px;margin:5px 0}.content{max-width:900px;margin:auto;padding:55px 24px}.content h2{margin-top:35px}.content p,.content li{color:#53657a}.notice{background:#fbf6e9;border-right:4px solid var(--gold);padding:18px;border-radius:8px;color:#5e4a23}.article-list{display:grid;gap:18px}.article-list article{padding:22px;border:1px solid #e6ebf1;border-radius:12px}.back{color:#997536;text-decoration:none;font-weight:700}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{height:330px}.cards{grid-template-columns:repeat(2,1fr)}.feature{gap:30px}.contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.site-header{height:70px}nav{display:none;position:absolute;top:70px;right:0;left:0;background:#0b1c34;padding:18px 25px;flex-direction:column;gap:12px}nav.open{display:flex}.menu{display:block}.hero{padding:48px 23px}.hero-art{height:290px}.orbit{width:270px;height:270px}.device{transform:scale(.85)}.float-chip{right:-5px;bottom:5px}.trust-strip{padding:22px 10px;gap:8px}.trust-strip b{font-size:12px}.trust-strip span{font-size:10px}.section{padding:60px 22px}.cards{grid-template-columns:1fr}.service-card p{min-height:0}.feature{grid-template-columns:1fr}.article-row{grid-template-columns:1fr}.section h2{font-size:29px}footer{justify-content:center;text-align:center}}
+/* Free FMI checker */
+.checker-section{padding:78px max(9vw,25px);background:linear-gradient(145deg,#f5f7fb,#edf1f8)}
+.checker-heading{text-align:center;max-width:650px;margin:0 auto 28px}
+.checker-heading h2{font-size:34px;margin:8px 0}
+.checker-heading p{color:var(--muted);margin:0}
+.checker-card{max-width:720px;margin:auto;background:#fff;border:1px solid #e5eaf1;border-radius:24px;padding:30px;box-shadow:0 20px 55px #09172c12}
+.checker-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.checker-kicker{font-size:10px;letter-spacing:1.5px;color:#a17e3d;font-weight:800}
+.checker-card h3{font-size:23px;margin:3px 0}
+.free-pill{background:#e4f5ed;color:#19744e;padding:7px 17px;border-radius:30px;font-weight:800;font-size:13px}
+#device-identifier{width:100%;height:76px;border:1px solid #d8dce8;border-radius:16px;padding:0 22px;font:600 17px Cairo,Tahoma,sans-serif;color:var(--ink);outline:none;background:#fff}
+#device-identifier:focus{border-color:#b8944d;box-shadow:0 0 0 4px #d7b56d25}
+.checker-hint{font-size:12px;color:var(--muted);margin:8px 4px 18px}
+.checker-submit{width:100%;border:0;cursor:pointer;font:800 17px Cairo,Tahoma,sans-serif;min-height:62px}
+.checker-submit span{margin-right:12px}
+.checker-status{text-align:center;color:var(--muted);font-size:12px;margin:15px 0 0}
+.checker-result{margin-top:22px;padding:20px;border-radius:14px;background:#f6f8fb;border:1px solid #e5eaf1}
+.result-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.result-state{font-weight:800;padding:5px 13px;border-radius:20px;background:#e8edf4}
+.checker-result p{margin:8px 0;color:#526176}
+.mask-toggle{border:1px solid #c9d1de;background:#fff;border-radius:9px;padding:8px 14px;font:700 12px Cairo,Tahoma,sans-serif;color:var(--navy);cursor:pointer}
+.checker-privacy{text-align:center;color:#78869a;font-size:12px;margin:18px auto 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.checker-section{padding:55px 18px}.checker-card{padding:22px 17px;border-radius:20px}.checker-heading h2{font-size:29px}#device-identifier{height:66px;font-size:15px}.checker-card h3{font-size:20px}}
